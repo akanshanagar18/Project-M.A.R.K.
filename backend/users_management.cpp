@@ -370,28 +370,7 @@ public:
 };
 
 #ifndef NO_STANDALONE_MAIN
-int main() {
-    UserManager manager;
-    int choice;
-    do {
-        cout << "\n1. Register User\n2. Display All\n3. Search User\n4. Update User\n5. Delete User\n6. Request Ride\n0. Exit\nEnter: ";
-        cin >> choice;
-        switch (choice) {
-            case 1: manager.registerUser(); break;
-            case 2: manager.displayUsers(); break;
-            case 3: manager.searchUser(); break;
-            case 4: manager.updateUser(); break;
-            case 5: {
-                int id; cout << "Enter ID to delete: "; cin >> id;
-                if (manager.deleteUser(id)) cout << "Deleted successfully!\n";
-                else cout << "User not found!\n";
-                break;
-            }
-            case 6: manager.requestRide(); break;
-        }
-    } while (choice != 0);
-    return 0;
-}
+
 #endif
 
 #endif

@@ -1,5 +1,4 @@
 #define NO_STANDALONE_MAIN
-
 #include <iostream>
 #include <string>
 #include <vector>
@@ -9,28 +8,27 @@
 #include <cstdio>
 #include <cctype>
 #include <winsock2.h>
-
 #include "users_management.cpp"
 #include "matching.cpp"
-#include "ride_manager.h"
-#include "route_manager.h"
-
+#include "../header_files/ride_manager.h"
+#include "../header_files/route_manager.h"
 using namespace std;
 
-// Global Data Structures
+
 UserManager userManager;
 Ride_Manager rideManager;
 RouteManager routeManager;
 
-// Helper: URL decoding
+
 string urlDecode(const string& src) {
     string ret;
     char ch;
-    int i, ii;
+    int i;
     for (i = 0; i < (int)src.length(); i++) {
         if (src[i] == '%') {
             if (i + 2 < (int)src.length()) {
-                sscanf(src.substr(i + 1, 2).c_str(), "%x", &ii);
+                unsigned int ii;
+sscanf(src.substr(i + 1, 2).c_str(), "%x", &ii);
                 ch = static_cast<char>(ii);
                 ret += ch;
                 i = i + 2;
@@ -120,8 +118,8 @@ string escapeJson(const string& s) {
     return o.str();
 }
 
-const string USERS_FILE = "mark_users.json";
-const string RIDES_FILE = "mark_rides.json";
+const string USERS_FILE = "data_stored/mark_users.json";
+const string RIDES_FILE = "data_stored/mark_rides.json";
 
 // Convert User object to JSON
 string userToJson(const User& u) {
@@ -523,8 +521,8 @@ void handleClient(SOCKET clientSocket) {
     }
 
     // Static Files
-    if (method == "GET" && (path == "/" || path == "/index.html")) {
-        ifstream f("index.html", ios::binary);
+    if (method == "GET" && (path == "/" || path == "/frontend/index.html")) {
+        ifstream f("frontend/index.html", ios::binary);
         if (f) {
             ostringstream ssf; ssf << f.rdbuf();
             sendFileResponse("text/html; charset=utf-8", ssf.str());
@@ -534,8 +532,8 @@ void handleClient(SOCKET clientSocket) {
         return;
     }
 
-    if (method == "GET" && path == "/roads_data.js") {
-        ifstream f("roads_data.js", ios::binary);
+    if (method == "GET" && (path == "/roads_data.js" || path == "/data_stored/roads_data.js")) {
+        ifstream f("data_stored/roads_data.js", ios::binary);
         if (f) {
             ostringstream ssf; ssf << f.rdbuf();
             sendFileResponse("application/javascript; charset=utf-8", ssf.str());
@@ -545,8 +543,8 @@ void handleClient(SOCKET clientSocket) {
         return;
     }
 
-    if (method == "GET" && path == "/locations_data.js") {
-        ifstream f("locations_data.js", ios::binary);
+    if (method == "GET" && path == "/data_stored/locations_data.js") {
+        ifstream f("data_stored/locations_data.js", ios::binary);
         if (f) {
             ostringstream ssf; ssf << f.rdbuf();
             sendFileResponse("application/javascript; charset=utf-8", ssf.str());
@@ -556,8 +554,8 @@ void handleClient(SOCKET clientSocket) {
         return;
     }
 
-    if (method == "GET" && (path == "/MARK_LOGO.PNG" || path == "/MARK_LOGO.png")) {
-        ifstream f("MARK_LOGO.PNG", ios::binary);
+    if (method == "GET" && (path == "/frontend/MARK_LOGO.PNG" || path == "/frontend/MARK_LOGO.png")) {
+        ifstream f("frontend/MARK_LOGO.PNG", ios::binary);
         if (f) {
             ostringstream ssf; ssf << f.rdbuf();
             sendFileResponse("image/png", ssf.str());
@@ -567,8 +565,8 @@ void handleClient(SOCKET clientSocket) {
         return;
     }
 
-    if (method == "GET" && path == "/locations.csv") {
-        ifstream f("locations.csv", ios::binary);
+    if (method == "GET" && path == "/data_stored/locations.csv") {
+        ifstream f("data_stored/locations.csv", ios::binary);
         if (f) {
             ostringstream ssf; ssf << f.rdbuf();
             sendFileResponse("text/csv; charset=utf-8", ssf.str());

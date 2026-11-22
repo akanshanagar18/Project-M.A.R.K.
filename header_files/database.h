@@ -6,9 +6,9 @@
 #include <vector>
 #include <sstream>
 #include <cstring>
-#include "sqlite3.h"
-#include "sha256.h"
-#include "users_management.cpp"
+#include "../data_stored/sqlite3.h"
+#include "../data_stored/sha256.h"
+#include "../backend/users_management.cpp"
 #include "ride.h"
 
 using namespace std;

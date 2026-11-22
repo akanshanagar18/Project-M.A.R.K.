@@ -31,7 +31,7 @@ struct Complete_Ride {
     double fare;
 };
 
-//for the Undo Stack
+
 struct RideAction {
     ActionType type;
     riderequest req;     

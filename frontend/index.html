@@ -696,11 +696,11 @@
 <body>
 
     <!-- ============================================================== -->
-    <!-- SIDEBAR NAVIGATION (NO EMOJIS, CLEAN RADIO STYLE)              -->
+    <!-- SIDEBAR NAVIGATION                                             -->
     <!-- ============================================================== -->
     <aside class="sidebar">
         <div class="brand">
-            <img class="brand-logo" src="MARK_LOGO.PNG" alt="M.A.R.K route logo">
+            <img class="brand-logo" src="/frontend/MARK_LOGO.PNG" alt="M.A.R.K route logo">
             <div>
                 <div class="brand-title">M.A.R.K</div>
                 <div class="brand-sub">Mapped Automation Route Kinematics</div>
@@ -768,7 +768,6 @@
         <header class="topbar">
             <div>
                 <h1 id="pageTitle">Home</h1>
-                <p id="pageSubtitle">Real-time metrics and quick access modules</p>
             </div>
             <div class="user-auth-panel">
                 <div id="liveClock" style="font-size:0.82em; color:var(--text-muted);"></div>
@@ -808,10 +807,7 @@
                     <div class="stat-label">Active Ride Requests</div>
                     <div class="stat-value" id="statRequests">0</div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-label">Queued for Dispatch</div>
-                    <div class="stat-value" id="statQueue">0</div>
-                </div>
+                
                 <div class="stat-card">
                     <div class="stat-label">Completed Trips</div>
                     <div class="stat-value" id="statCompleted">0</div>
@@ -824,7 +820,6 @@
                 <div class="module-card">
                     <div>
                         <h4>User Registration</h4>
-                        <p>Register new commuters dynamically with unique 4-digit ID credentials.</p>
                     </div>
                     <button type="button" class="btn-module" onclick="switchTab('users')">Open User Management</button>
                 </div>
@@ -832,7 +827,6 @@
                 <div class="module-card">
                     <div>
                         <h4>Request a Ride</h4>
-                        <p>Submit commute preferences including source, destination, departure time, mode, and budget.</p>
                     </div>
                     <button type="button" class="btn-module" onclick="switchTab('request')">Open Ride Request</button>
                 </div>
@@ -840,7 +834,6 @@
                 <div class="module-card">
                     <div>
                         <h4>Safest Route Planner</h4>
-                        <p>Find minimum distance and minimum intersection paths computed dynamically using C++ Dijkstra and BFS.</p>
                     </div>
                     <button type="button" class="btn-module" onclick="switchTab('routes')">Open Route Planner</button>
                 </div>
@@ -848,7 +841,7 @@
                 <div class="module-card">
                     <div>
                         <h4>Ride Matching Engine</h4>
-                        <p>Evaluate co-commuter compatibility to find the best matched co-commuters for sharing rides.</p>
+                        
                     </div>
                     <button type="button" class="btn-module" onclick="switchTab('matches')">Open Match Engine</button>
                 </div>
@@ -856,7 +849,7 @@
                 <div class="module-card">
                     <div>
                         <h4>Ride Queue</h4>
-                        <p>Dispatch pending ride requests in order and support trip reversals.</p>
+                        
                     </div>
                     <button type="button" class="btn-module" onclick="switchTab('rides')">Open Ride Queue</button>
                 </div>
@@ -864,7 +857,7 @@
                 <div class="module-card">
                     <div>
                         <h4>Completed Ride History</h4>
-                        <p>Inspect historical trip records and total fare revenue.</p>
+                        
                     </div>
                     <button type="button" class="btn-module" onclick="switchTab('history')">Open Trip History</button>
                 </div>
@@ -1190,7 +1183,7 @@
 
     <!-- Leaflet & Location Dataset -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="locations_data.js"></script>
+    <script src="/data_stored/locations_data.js"></script>
 
     <script>
         // ---------------- Global State & Backend Integration ----------------
@@ -1945,12 +1938,13 @@
                 }
 
                 let fg = L.featureGroup(renderedLayers);
-                map.fitBounds(fg.getBounds(), { padding: [50, 50] });
+map.invalidateSize();
+map.fitBounds(fg.getBounds(), { padding: [50, 50] });
 
                 // Render Summary Box showing distinct information for both algorithms
                 summary.style.display = 'block';
                 let html = `<strong>Route Result:</strong> ${sLoc.name} to ${eLoc.name}<br>`;
-                html += `<small style="color:var(--text-muted)">Computed by C++ Graph Algorithms on OpenStreetMap road network</small><br><br>`;
+                
 
                 if (mode === 'dijkstra' || mode === 'both') {
                     html += `<strong>Dijkstra (Shortest Distance):</strong> <span style="color:var(--primary);font-weight:700;">${dijkstraDist.toFixed(2)} km</span>`;

@@ -9,7 +9,7 @@
       "stopAtEntry": false,
       "externalConsole": true,
       "cwd": "c:/Users/Acer/Project-MARK",
-      "program": "c:/Users/Acer/Project-MARK/build/Debug/outDebug",
+      "program": "c:/Users/Acer/Project-MARK/mark_system.exe",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
